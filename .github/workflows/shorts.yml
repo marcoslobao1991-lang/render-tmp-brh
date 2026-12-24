@@ -1,0 +1,29 @@
+name: shorts
+on:
+  workflow_dispatch:
+    inputs:
+      lgs: { description: "lista JSON", required: true }
+      cenas: { description: "lista JSON", required: true }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { lg: "${{ fromJson(github.event.inputs.lgs) }}", cena: "${{ fromJson(github.event.inputs.cenas) }}" } }
+    env: { LG: "${{ matrix.lg }}", CENA: "${{ matrix.cena }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - working-directory: shorts
+        run: |
+          npm init -y >/dev/null && npm i playwright-core@1.47.2 --no-audit --no-fund && npx playwright-core install --with-deps chromium
+          node idioma.mjs "$LG" "$CENA"
+          mv out/curto-$LG-$CENA.mp4 ../short.mp4
+      - run: |
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 short.mp4); ffmpeg -v error -y -i short.mp4 -vf "fps=16/$D,scale=300:-2,tile=8x2" -frames:v 1 folha.jpg
+          mv short.mp4 "$LG-$CENA.mp4"; mv folha.jpg "$LG-$CENA.jpg"
+      - uses: actions/upload-artifact@v4
+        with: { name: "s-${{ matrix.lg }}-${{ matrix.cena }}", path: "${{ matrix.lg }}-*.mp4", retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ matrix.lg }}-${{ matrix.cena }}", path: "${{ matrix.lg }}-*.jpg", retention-days: 14 }

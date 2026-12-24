@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short Trick v2 · "You know these words"</title>
+<!-- 02/12/2026 v2 (Marcos: "a pessoa não vai entender só com essas repetições"). A virada agora é o DIAGNÓSTICO verdadeiro:
+     você já conhece quase todas as palavras; o nativo GRUDA as palavras; o ouvido treina em blocos. Sem prometer "você entendeu".
+     Cena real do acervo (Money Heist e4, FoB0MWOHUZo), envelope REAL do áudio a cada 20 ms. Protótipo de ideia, não é o vídeo. v1 em v1.html. -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#05060A;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:40px;font-family:Inter,system-ui,sans-serif;color:#fff;padding:20px}
+.stage{width:405px;height:720px;position:relative;overflow:hidden;border-radius:14px;background:radial-gradient(500px 500px at 50% 60%,#1B1240 0%,#0A0716 60%,#05060A 100%);box-shadow:0 0 0 1px #222}
+.top{position:absolute;left:14px;right:14px;top:72px;text-align:center}
+.k{font:700 11px/1 ui-monospace,monospace;letter-spacing:.18em;color:#9D7BFF}
+.q{font:900 28px/1.04 Inter,system-ui,sans-serif;letter-spacing:-.02em;margin-top:8px}
+.q em{font-style:normal;color:#FFD24A}
+.marca{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 18px rgba(229,9,20,.45))}
+.marca{filter:none}.marca text{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif}
+.marca .nf{fill:#E50914;filter:drop-shadow(0 4px 14px rgba(229,9,20,.55))}
+.marca .tk{fill:#fff}
+.hk{display:inline-block;font:900 31px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#fff;padding-top:6px;animation:entra .45s .15s cubic-bezier(.2,1.4,.4,1) both}
+.hk em{font-style:normal;display:inline-block;margin-left:5px;padding:4px 13px 6px;border-radius:11px;background:linear-gradient(180deg,#FFE27A,#FFC21A);color:#140D24;transform:rotate(-3deg);box-shadow:0 8px 24px rgba(255,194,26,.35),inset 0 -3px 0 rgba(0,0,0,.12)}
+.hsub{position:absolute;left:23px;right:45px;top:519px;text-align:center;font:900 28px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#fff;opacity:0;transform:translateY(10px) scale(.9);transition:all .35s cubic-bezier(.2,1.5,.4,1);text-shadow:0 4px 18px rgba(0,0,0,.8)}
+.hsub.on{opacity:1;transform:none}
+.hsub em{font-style:normal;display:inline-block;margin-left:4px;padding:4px 12px 5px;border-radius:11px;background:linear-gradient(180deg,#FFE27A,#FFC21A);color:#140D24;transform:rotate(-3deg);box-shadow:0 8px 24px rgba(255,194,26,.35),inset 0 -3px 0 rgba(0,0,0,.12);text-shadow:none}
+.cel{transition:filter .35s ease}
+.stage.fim .cel{filter:blur(7px) brightness(.4)}
+.stage.fim .big{top:300px}
+.safe{position:absolute;pointer-events:none;background:rgba(255,0,60,.28);z-index:50}
+.entra{animation:entra .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes entra{from{transform:scale(1.25);opacity:0}to{transform:scale(1);opacity:1}}
+.cel{position:absolute;left:50%;top:166px;width:320px;transform:translateX(-50%) scale(1.06);transform-origin:top center;background:#0E0B1C;border:2px solid #2A2350;border-radius:28px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 40px rgba(157,123,255,.15)}
+.bar{display:flex;justify-content:space-between;font:600 10px/1 ui-monospace,monospace;color:#8C84B8;padding:2px 6px 8px}
+.vid{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.vid video{width:100%;height:100%;object-fit:cover;display:block;transition:filter .2s}
+.vid.blur video{filter:blur(8px) brightness(.45)}
+.speed{position:absolute;left:8px;top:8px;font:800 11px/1 ui-monospace,monospace;background:rgba(0,0,0,.6);padding:4px 6px;border-radius:5px}
+.ws{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 9px;min-height:86px;padding:12px 2px 4px}
+.w{text-align:center;opacity:0;transform:translateY(8px) scale(.9);transition:all .22s cubic-bezier(.2,1.5,.4,1)}
+.w.on{opacity:1;transform:none}
+.w b{display:block;font:800 18px/1.1 Inter,system-ui,sans-serif}
+.w i{display:block;font:600 10.5px/1.3 Inter,system-ui,sans-serif;font-style:normal;color:#8C84B8;margin-top:2px}
+.w b{color:#5A547A}.w.k b{color:#fff;text-decoration:underline 3px #4ADE80;text-underline-offset:5px}
+.wave{position:relative;height:74px;margin:6px 2px 0;border-radius:10px;background:#0A0816;overflow:hidden;display:none}
+.wave.on{display:block}
+.wave svg{position:absolute;inset:0;width:100%;height:100%}
+.wave .ph{position:absolute;top:0;bottom:0;width:2px;background:#FFD24A;box-shadow:0 0 10px #FFD24A;left:0}
+.wave .blk{position:absolute;top:0;bottom:0;background:rgba(255,210,74,.16);border-left:1px solid rgba(255,210,74,.7);border-right:1px solid rgba(255,210,74,.7);opacity:0;transition:opacity .15s}
+.wave .blk.on{opacity:1}
+.lab{display:none;justify-content:space-between;font:700 10px/1 ui-monospace,monospace;color:#8C84B8;padding:7px 4px 0;letter-spacing:.08em}
+.lab.on{display:flex}
+.glue{text-align:center;font:900 20px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#FFD24A;height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:8px;opacity:0;transition:opacity .2s}
+.glue.on{opacity:1}.glue .sp{flex:0 0 auto}
+.glue s{text-decoration:none;color:#fff}
+.sp{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:290px;row-gap:2px;gap:0;transition:gap .35s ease}.sp u{text-decoration:none;color:#5A547A;transition:color .06s;display:inline-flex;flex-direction:column;align-items:center}.sp u.on{color:#FFD24A}.sp u i{font:600 11px/1.2 Inter,system-ui,sans-serif;font-style:normal;color:#5A547A;margin-top:1px}.sp u.on i{color:#4ADE80}.tr{display:block;text-align:center;font:600 13.5px/1.3 Inter,system-ui,sans-serif;color:#B9B2E0;margin-top:6px}
+.vel{display:flex;justify-content:center;gap:6px;margin-top:8px;opacity:0;transition:opacity .2s}.vel.on{opacity:1}.vel b{font:800 12px/1 ui-monospace,monospace;padding:6px 9px;border-radius:7px;background:#1A1532;color:#8C84B8;transition:all .15s}.vel b.on{background:#FFD24A;color:#0A0716;transform:scale(1.12)}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.btns b{font:700 11px/1 Inter,system-ui,sans-serif;text-align:center;padding:9px 0;border-radius:9px;background:#1A1532;color:#8C84B8;transition:all .15s}
+.btns b.on{background:#9D7BFF;color:#0A0716}
+.big{position:absolute;left:23px;right:45px;top:250px;text-align:center;font:900 40px/1.02 Inter,system-ui,sans-serif;letter-spacing:-.03em;opacity:0;transform:scale(1.25);transition:all .25s cubic-bezier(.2,1.6,.4,1);pointer-events:none;text-shadow:0 6px 30px rgba(0,0,0,.9);padding:0 18px}
+.big.on{opacity:1;transform:scale(1)}
+.big small{display:block;font:700 15px/1.3 Inter,system-ui,sans-serif;color:#FFD24A;margin-top:10px;letter-spacing:0}
+.cta{position:absolute;left:23px;right:45px;bottom:166px;text-align:center;opacity:0;transform:translateY(16px) scale(.85);transition:all .4s cubic-bezier(.2,1.5,.4,1)}
+.cta.on{opacity:1;transform:none}
+.cta span{display:inline-block;white-space:nowrap;background:#fff;color:#140D24;font:800 21px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;padding:12px 14px 13px 16px;border-radius:15px;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+.cta span b{display:inline-block;margin-left:5px;padding:5px 10px 6px;border-radius:10px;background:linear-gradient(180deg,#FFE27A,#FFC21A);color:#140D24;transform:rotate(-3deg);box-shadow:0 6px 16px rgba(255,194,26,.4)}
+.cta i{display:block;margin:12px auto 0;width:20px;height:20px;border-right:5px solid #FFD24A;border-bottom:5px solid #FFD24A;border-radius:0 0 4px 0;animation:seta .8s ease-in-out infinite}
+@keyframes seta{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(9px) rotate(45deg)}}
+.side{max-width:400px;font-size:14px;line-height:1.55;color:#C9C4E6}
+.side h1{font-size:18px;color:#fff;margin-bottom:10px}
+.side ol{padding-left:18px}.side li{margin:6px 0}
+.side li.on{color:#FFD24A}
+button.go{margin-top:16px;background:#9D7BFF;color:#0A0716;border:0;font:800 14px Inter,system-ui,sans-serif;padding:12px 18px;border-radius:10px;cursor:pointer}
+</style></head><body>
+<div class="stage" id="st">
+  <div class="top"><p class="k" id="k">MONEY HEIST · NATIVE SPEED</p><p class="q" id="q">Can you understand<br>this <em>Spanish</em>?</p></div>
+  <div class="cel">
+    <div class="bar"><span>Money Heist · EP4</span><span>scene 38/123</span></div>
+    <div class="vid" id="vbox"><video id="v" playsinline preload="auto" src="https://media.srv1198551.hstgr.cloud/es-series/FoB0MWOHUZo.mp4"></video><span class="speed" id="spd">1x</span></div>
+    <div class="ws" id="ws"></div>
+    <div class="wave" id="wave"><svg id="wsvg" viewBox="0 0 112 100" preserveAspectRatio="none"></svg><div class="blk" id="blk"></div><div class="ph" id="ph"></div></div>
+    <div class="lab" id="lab"><span>WHAT SHE ACTUALLY SAYS</span><span id="labr">NO GAPS</span></div>
+    <div class="glue" id="glue"></div>
+    <div class="vel" id="vel"><b data-r="0.4">0.4x</b><b data-r="0.6">0.6x</b><b data-r="0.8">0.8x</b><b data-r="1">1x</b></div>
+    <div class="btns"><b id="bR">Repeat</b><b id="bS">Slower</b><b id="bES">ES</b><b id="bEN">EN</b></div>
+  </div>
+  <div class="big" id="big"></div>
+  <div class="safe" style="left:0;right:0;top:0;height:83px"></div><div class="safe" style="left:0;right:0;bottom:0;height:158px"></div><div class="safe" style="top:83px;bottom:158px;right:0;width:45px"></div><div class="safe" style="top:83px;bottom:158px;left:0;width:23px"></div>
+  <div class="hsub" id="hsub">to learn <em>Spanish</em></div>
+  <div class="cta" id="cta"><span>Tap <b>Learn More</b></span><i></i></div>
+</div>
+<div class="side">
+  <h1>Short v4: passo a passo (sem desafio)</h1>
+  <ol id="roteiro">
+    <li>0 s · gancho: letreiro NETFLIX TRICK + "to learn Spanish", a cena já tocando na velocidade normal (1x aceso)</li>
+    <li>3 s · STEP 1: "Slow it down to 0.4x." a frase inteira, palavras separadas, tradução da frase embaixo</li>
+    <li>9 s · STEP 2: "Speed it up little by little." 0,6x → 0,8x → 1x, as palavras vão se juntando</li>
+    <li>18 s · STEP 3: "Then train it piece by piece." no·me·hables / como·si·fuera / uno·de·los·tuyos, 0,4x → 1x cada</li>
+    <li>40 s · STEP 4: "Repeat until it gets automatic." a frase a 1x, 3 vezes (REPEAT 1, 2, 3)</li>
+    <li>43 s · "Keep repeating until you understand a full episode. That's the NETFLIX TRICK." (link in bio só com ?cta=1)</li>
+  </ol>
+  <button class="go" id="go">Tocar (com som)</button>
+</div>
+<script>
+const A=94.61,B=96.85;
+// palavra, inglês, 1 = palavra que quem estuda espanhol há pouco já conhece (palpite meu)
+const EN_PARTES=["Don't talk to me","like I'm","one of yours."];
+const FRASE_EN="Don't talk to me like I'm one of yours.";
+const P=[["No","no",1],["me","me",1],["hables","talk",0],["como","like",1],["si","if",1],["fuera","were",0],["uno","one",1],["de","of",1],["los","the",1],["tuyos","yours",1]];
+// envelope REAL (RMS a cada 20 ms, normalizado) do áudio da cena
+const ENV=[0.17,0.13,0.11,0.12,0.15,0.08,0.09,0.11,0.11,0.09,0.06,0.05,0.05,0.06,0.07,0.1,0.12,0.1,0.19,0.22,0.24,0.22,0.34,0.5,0.59,0.96,1,0.98,0.95,0.89,0.79,0.63,0.62,0.45,0.52,0.44,0.22,0.11,0.08,0.11,0.08,0.12,0.21,0.2,0.26,0.38,0.32,0.19,0.12,0.12,0.18,0.24,0.18,0.16,0.12,0.15,0.54,0.79,0.61,0.53,0.73,0.69,0.46,0.45,0.48,0.61,0.77,0.75,0.72,0.47,0.44,0.41,0.24,0.32,0.59,0.42,0.29,0.11,0.09,0.08,0.07,0.08,0.1,0.14,0.28,0.27,0.27,0.42,0.46,0.5,0.49,0.42,0.68,0.71,0.56,0.32,0.23,0.2,0.28,0.29,0.16,0.08,0.07,0.1,0.07,0.08,0.07,0.06,0.08,0.1,0.09,0.08];
+// blocos de som (segundos dentro da cena)
+const W=[[0.32,0.46,"no"],[0.46,0.58,"me"],[0.58,0.77,"hables"],[0.77,0.88,"como"],[0.88,0.96,"si"],[0.96,1.16,"fuera"],[1.16,1.34,"uno"],[1.34,1.44,"de"],[1.44,1.56,"los"],[1.56,2.10,"tuyos"]];
+// 02/12: limites medidos cortando o áudio (a partir de 0,82 o "como" some; "uno" começa em ~1,16, colado no "-ra")
+const BW=[[0,1,2],[3,4,5],[6,7,8,9]];
+const BL=[[0.30,0.77,"nomeables","Don't talk to me"],[0.77,1.16,"comosifuera","like I were"],[1.16,2.10,"unodelostuyos","one of yours"]];
+const $=id=>document.getElementById(id),v=$('v'),D=B-A;
+$('ws').innerHTML=P.map(p=>'<div class="w'+(p[2]?' k':'')+'"><b>'+p[0]+'</b></div>').join('')+'<p class="tr" id="wsen" style="width:100%;opacity:0;transition:opacity .25s">'+FRASE_EN+'</p>';
+$('wsvg').innerHTML=ENV.map((e,i)=>'<rect x="'+(i+0.15)+'" y="'+(50-e*44)+'" width="0.7" height="'+Math.max(1.5,e*88)+'" fill="#9D7BFF"/>').join('');
+const ws=[...$('ws').querySelectorAll('.w')],passos=[...$('roteiro').children];
+var espera=ms=>new Promise(r=>setTimeout(r,ms));
+function ph(){const t=Math.max(0,Math.min(D,v.currentTime-A));document.querySelectorAll('.sp u').forEach(u=>u.classList.toggle('on',t>=+u.dataset.a-0.02));$('ph').style.left=(t/D*100)+'%';if(!v.paused)requestAnimationFrame(ph)}
+function toca(rate,a=0,b=D){return new Promise(r=>{v.playbackRate=rate;v.preservesPitch=true;$('spd').textContent=rate+'x';v.currentTime=A+a;v.play();requestAnimationFrame(ph);
+  const fim=()=>{if(v.currentTime>=A+b-0.01){v.pause();r()}else requestAnimationFrame(fim)};requestAnimationFrame(fim)})}
+const on=(id,x)=>$(id).classList.toggle('on',x);
+function big(h){$('big').innerHTML=h||'';on('big',!!h)}
+function passo(n){passos.forEach((p,i)=>p.classList.toggle('on',i===n))}
+function topo(k,q){$('k').textContent=k;$('q').innerHTML=q}
+function bloco(i){const b=$('blk');if(i<0){on('blk',false);return}b.style.left=(BL[i][0]/D*100)+'%';b.style.width=((BL[i][1]-BL[i][0])/D*100)+'%';on('blk',true)}
+function vel(r){[...$('vel').children].forEach(b=>b.classList.toggle('on',+b.dataset.r===r))}
+const FIT={};
+// mede com a MAIOR separação e acha o tamanho de letra que cabe (palavras ≤ 2 linhas, tradução 1 linha); guarda por modo
+function encaixa(modo,maiorGap,prop){const g=$('glue'),sp=g.querySelector('.sp'),t=g.querySelector('.tr');if(!sp)return;
+  if(!FIT[modo]){const gapAtual=sp.style[prop];sp.style[prop]=maiorGap+'px';let f=20,ft=13.5;
+    const linhas=()=>new Set([...sp.children].map(u=>u.offsetTop)).size;
+    sp.style.fontSize=f+'px';while(linhas()>2&&f>14){f-=0.5;sp.style.fontSize=f+'px'}
+    t.style.whiteSpace='nowrap';t.style.fontSize=ft+'px';while(t.scrollWidth>292&&ft>10.5){ft-=0.25;t.style.fontSize=ft+'px'}
+    sp.style[prop]=gapAtual;FIT[modo]={f,ft}}
+  sp.style.fontSize=FIT[modo].f+'px';t.style.fontSize=FIT[modo].ft+'px';t.style.whiteSpace='nowrap'}
+function divide(i,gap){const g=$('glue');g.innerHTML='<span class="sp" style="gap:'+(gap+6)+'px">'+BW[i].map(k=>'<u data-a="'+W[k][0]+'">'+W[k][2]+'</u>').join('')+'</span><span class="tr">'+EN_PARTES.map((p,k)=>k===i?'<b style="color:#FFD24A">'+p+'</b>':p).join(' ')+'</span>';encaixa('trecho'+i,32,'gap')}
+function divideTudo(gap){$('glue').innerHTML='<span class="sp" style="column-gap:'+(gap+6)+'px">'+W.map((w,k)=>'<u data-a="'+w[0]+'">'+w[2]+'</u>').join('')+'</span><span class="tr">'+FRASE_EN+'</span>';encaixa('tudo',28,'columnGap')}
+function limpa(){$('st').classList.remove('fim');['bR','bS','bES','bEN','wave','lab','glue','cta','vel','hsub'].forEach(x=>on(x,false));ws.forEach(w=>w.classList.remove('on'));if($('wsen'))$('wsen').style.opacity=0;bloco(-1);big('');$('vbox').classList.remove('blur');$('ws').style.display='flex'}
+if(!/[?&]safe=1/.test(location.search))document.querySelectorAll('.safe').forEach(x=>x.remove());
+const CTA=/[?&]cta=1/.test(location.search);
+// letreiro da marca: vermelho, condensado, em arco
+function MARCA(w){return '<svg class="marca" viewBox="0 0 380 92" style="max-width:'+(w||340)+'px;margin:0 auto"><defs><path id="arco" d="M6,84 Q118,64 230,84"/></defs>'
+  +'<text class="nf" font-size="80"><textPath href="#arco" textLength="224" lengthAdjust="spacingAndGlyphs">NETFLIX</textPath></text>'
+  +'<text class="tk" x="250" y="82" font-size="80" textLength="126" lengthAdjust="spacingAndGlyphs">TRICK</text></svg>'}
+async function roda(){
+  limpa();$('ws').style.display='none';on('wave',true);on('lab',true);$('labr').textContent='REAL SPEED';
+  // gancho: a cena real, com a promessa (não é teste)
+  passo(0);topo('','<div class="entra">'+MARCA(340)+'</div>');on('glue',true);$('glue').innerHTML='<span class="hk">to learn <em>Spanish</em></span>';on('vel',true);vel(1);
+  await toca(1);await espera(500);$('glue').innerHTML='';
+  on('bR',true);on('bEN',true);on('vel',true);on('glue',true);
+  // passo 1 e 2: a frase inteira, dividida, de 0,4x até 1x
+  const TIT={0.4:['STEP 1','Slow it down<br>to <em>0.4x.</em>'],0.6:['STEP 2','Speed it up<br><em>little by little.</em>'],0.8:['STEP 2','Speed it up<br><em>little by little.</em>'],1:['STEP 2','Until it&rsquo;s<br><em>real speed.</em>']};
+  passo(1);on('bS',true);
+  for(const [r,g] of [[0.4,22],[0.6,14],[0.8,7],[1,0]]){if(r===0.6)passo(2);if(r===1)on('bS',false);topo(TIT[r][0],TIT[r][1]);$('labr').textContent=r+'x';vel(r);divideTudo(g);await espera(300);await toca(r);await espera(r<1?400:600)}
+  // passo 3: trecho por trecho
+  passo(3);topo('STEP 3','Then train it<br><em>piece by piece.</em>');
+  for(let i=0;i<3;i++){bloco(i);on('bS',true);
+    for(const [r,g] of [[0.4,26],[0.6,16],[0.8,8],[1,0]]){if(r===1)on('bS',false);$('labr').textContent=r+'x';vel(r);divide(i,g);await espera(r===0.4?300:200);await toca(r,BL[i][0],BL[i][1]);await espera(r<1?300:450)}
+  }
+  bloco(-1);on('vel',false);on('bS',false);
+  // passo 4: repetir a 1x até ficar automático
+  passo(4);topo('STEP 4','Repeat until it gets<br><em>automatic.</em>');divideTudo(0);
+  for(let n=1;n<=3;n++){$('labr').textContent='REPEAT '+n;await toca(1);await espera(n<3?350:900)}
+  // fecho do Marcos
+  $('st').classList.add('fim');
+  passo(5);on('glue',false);on('bR',false);on('bEN',false);on('bS',false);on('vel',false);bloco(-1);$('labr').textContent='';
+  topo('','Keep repeating until you<br>understand <em>a full episode.</em>');
+  big('<small style="color:#fff;font-size:17px;margin:0 0 4px">That&rsquo;s the</small>'+MARCA(340));
+  if(CTA){await espera(900);on('cta',true);await espera(3600)}else await espera(3500);
+  if(window.__FIM)return window.__FIM();roda();
+}
+$('go').onclick=()=>{$('go').textContent='Recomeçar';roda()};
+</script>
+</body></html>

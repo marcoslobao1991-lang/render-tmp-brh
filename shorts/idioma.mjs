@@ -1,10 +1,8 @@
 // 04/12/2026 · FÁBRICA: um curto "devagar, divide, acelera" (Short + Reels) do começo ao fim, sem mão.
 // node curto.mjs <br|lt|tr> [--sem-postar] [--ig]   (--ig = posta também no Reels, na conta que estiver em ig.json)
 // 04/12 noite: o Chromium da VPS NÃO toca H.264 → a cena vira WebM (VP9) só pra página; o áudio continua saindo do MP4 pelo ffmpeg.
-// Marcos 04/12 noite: Shorts BR no canal Fluency Route (fr), 3 por dia por canal; Reels da Trick no @fluency.route 3 por dia.
 // 1) próxima cena do banco ainda não usada no canal · 2) gera a página do modelo aprovado (curto-modelo.html = index.html da Trick;
 // mesmas trocas do _gera.cjs pro Friends) · 3) grava quadro a quadro no Chromium (porta do _grava.mjs) · 4) confere
-// 5) posta no YouTube Shorts do canal e, onde já há acesso, no Reels (BR = @fluencyroute; Trick e LATAM ainda sem acesso pela API)
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -37,7 +35,7 @@ const tr = (a, b) => { if (s.split(a).length !== 2) throw new Error('modelo: nã
 const trRe = (re, b) => { if (!re.test(s)) throw new Error('modelo: não achei ' + re); s = s.replace(re, () => b); };
 const webm = F + `cenas/${cena.id}.webm`;
 if (!fs.existsSync(webm)) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', F + `cenas/${cena.id}.mp4`, '-an', '-c:v', 'libvpx-vp9', '-crf', '24', '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '4', webm]);
-trRe(/src="https:\/\/media\.srv1198551\.hstgr\.cloud\/es-series\/[^"]+"/, `src="cenas/${cena.id}.webm"`);
+trRe(/src="https:\/\/exemplo\.test\/es-series\/[^"]+"/, `src="cenas/${cena.id}.webm"`);
 tr('const A=94.61,B=96.85;', `const A=${j.A},B=${+(j.A + j.D).toFixed(3)};`);
 trRe(/const EN_PARTES=\[.*?\];/, `const EN_PARTES=${js(partes)};`);
 trRe(/const FRASE_EN=".*?";/, `const FRASE_EN=${js(frase)};`);

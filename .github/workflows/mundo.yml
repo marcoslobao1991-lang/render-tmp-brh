@@ -1,0 +1,37 @@
+name: mundo
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: "lista JSON de composições", required: true }
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { id: "${{ fromJson(github.event.inputs.ids) }}" } }
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", ID: "${{ matrix.id }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci && npx remotion browser ensure
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: arquivos
+        run: |
+          LG=${ID%%-*}; mkdir -p dl public-mhk
+          gh release download midia -D dl -p "mhk-comum.tar" -p "mhk-$LG.tar"
+          for t in dl/*.tar; do tar xf $t -C public-mhk; done; find public-mhk -type f | wc -l
+      - run: npx remotion render src/ads/mundo-hooks/index-${ID%%-*}.tsx "$ID" "$ID.mp4" --public-dir=public-mhk --codec=h264 --crf=17 --image-format=jpeg --jpeg-quality=95 --pixel-format=yuv420p --audio-bitrate=192k --concurrency=3 --timeout=180000 --log=info
+      - name: conferência
+        run: |
+          {
+            echo "== $ID $(stat -c %s "$ID.mp4") bytes"
+            ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,duration,sample_rate -of csv=p=0 "$ID.mp4"
+            ffmpeg -hide_banner -nostats -i "$ID.mp4" -vf "blackdetect=d=0.1:pix_th=0.05,freezedetect=n=0.0005:d=1.2" -af "silencedetect=n=-42dB:d=0.3,loudnorm=print_format=summary" -f null - 2>&1 | grep -E "black_start|freeze_(start|duration)|silence_(start|duration)|Input (Integrated|True)" || true
+          } | tee "$ID.txt"
+          ffmpeg -v error -y -i "$ID.mp4" -t 6 -vf "fps=3,scale=200:-2,tile=9x2" -frames:v 1 "$ID-gancho.jpg"
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$ID.mp4"); ffmpeg -v error -y -i "$ID.mp4" -vf "fps=18/$D,scale=200:-2,tile=9x2" -frames:v 1 "$ID-tudo.jpg"
+      - uses: actions/upload-artifact@v4
+        with: { name: "video-${{ matrix.id }}", path: "${{ matrix.id }}.mp4", retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: "conf-${{ matrix.id }}", path: "${{ matrix.id }}[-.]*[tg]", retention-days: 14 }

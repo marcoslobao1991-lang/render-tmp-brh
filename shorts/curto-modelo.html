@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Short Trick v2 · "You know these words"</title>
-<!-- 02/12/2026 v2 (Marcos: "a pessoa não vai entender só com essas repetições"). A virada agora é o DIAGNÓSTICO verdadeiro:
+<!-- 02/12/2026 v2. A virada agora é o DIAGNÓSTICO verdadeiro:
      você já conhece quase todas as palavras; o nativo GRUDA as palavras; o ouvido treina em blocos. Sem prometer "você entendeu".
      Cena real do acervo (Money Heist e4, FoB0MWOHUZo), envelope REAL do áudio a cada 20 ms. Protótipo de ideia, não é o vídeo. v1 em v1.html. -->
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
@@ -75,7 +75,7 @@ button.go{margin-top:16px;background:#9D7BFF;color:#0A0716;border:0;font:800 14p
   <div class="top"><p class="k" id="k">MONEY HEIST · NATIVE SPEED</p><p class="q" id="q">Can you understand<br>this <em>Spanish</em>?</p></div>
   <div class="cel">
     <div class="bar"><span>Money Heist · EP4</span><span>scene 38/123</span></div>
-    <div class="vid" id="vbox"><video id="v" playsinline preload="auto" src="https://media.srv1198551.hstgr.cloud/es-series/FoB0MWOHUZo.mp4"></video><span class="speed" id="spd">1x</span></div>
+    <div class="vid" id="vbox"><video id="v" playsinline preload="auto" src="https://exemplo.test/es-series/FoB0MWOHUZo.mp4"></video><span class="speed" id="spd">1x</span></div>
     <div class="ws" id="ws"></div>
     <div class="wave" id="wave"><svg id="wsvg" viewBox="0 0 112 100" preserveAspectRatio="none"></svg><div class="blk" id="blk"></div><div class="ph" id="ph"></div></div>
     <div class="lab" id="lab"><span>WHAT SHE ACTUALLY SAYS</span><span id="labr">NO GAPS</span></div>
@@ -164,7 +164,7 @@ async function roda(){
   // passo 4: repetir a 1x até ficar automático
   passo(4);topo('STEP 4','Repeat until it gets<br><em>automatic.</em>');divideTudo(0);
   for(let n=1;n<=3;n++){$('labr').textContent='REPEAT '+n;await toca(1);await espera(n<3?350:900)}
-  // fecho do Marcos
+  // fecho
   $('st').classList.add('fim');
   passo(5);on('glue',false);on('bR',false);on('bEN',false);on('bS',false);on('vel',false);bloco(-1);$('labr').textContent='';
   topo('','Keep repeating until you<br>understand <em>a full episode.</em>');

@@ -19,7 +19,7 @@ jobs:
       - name: arquivos
         run: |
           LG=${ID%%-*}; mkdir -p dl public-mhk
-          gh release download midia -D dl -p "mhk-comum.tar" -p "mhk-$LG.tar"
+          gh release download midia -D dl -p "mhk-comum.tar" -p "mhk-$LG*.tar"
           for t in dl/*.tar; do tar xf $t -C public-mhk; done; find public-mhk -type f | wc -l
       - run: npx remotion render src/ads/mundo-hooks/index-${ID%%-*}.tsx "$ID" "$ID.mp4" --public-dir=public-mhk --codec=h264 --crf=17 --image-format=jpeg --jpeg-quality=95 --pixel-format=yuv420p --audio-bitrate=192k --concurrency=3 --timeout=180000 --log=info
       - name: conferência

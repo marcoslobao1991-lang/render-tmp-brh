@@ -81,7 +81,7 @@ if (false) {
   trRe(/<html lang="[^"]*"/, `<html lang="${t.lang}"`);
 }
 s = s.replace('family=Bebas+Neue', 'family=Bebas+Neue&family=Inter:wght@600;700;800;900&family=Alexandria:wght@600;800;900&family=Noto+Sans+JP:wght@600;800;900').split('Inter,system-ui').join("Inter,Alexandria,'Noto Sans JP',system-ui").split('ui-monospace,monospace').join("'DejaVu Sans Mono',Alexandria,'Noto Sans JP',monospace");
-if (m === 'ar') s = s.replace('</style>', '.q,.hk,.hsub,.tr,.btns b,.big,.lab span,.k,.bar span{letter-spacing:0!important;unicode-bidi:plaintext}.lock .pre{letter-spacing:0!important;font-size:calc(var(--w)*.085)!important;line-height:1!important;margin-bottom:0!important}.q{line-height:1.12!important;font-size:25px!important}.top{top:66px!important}.hk,.hsub{font-size:22px!important}</style>');
+if (m === 'ar') s = s.replace('</style>', '.q,.hk,.hsub,.tr,.btns b,.big,.lab span,.k,.bar span{letter-spacing:0!important;unicode-bidi:plaintext}.lock .pre{letter-spacing:0!important;font-size:calc(var(--w)*.085)!important;line-height:1!important;margin-bottom:0!important}.q{line-height:1.32!important;font-size:22.5px!important}.top{top:62px!important}.hk,.hsub{font-size:22px!important}</style>');
 if (m === 'fr') s = s.replace('</style>', '.q{font-size:25px!important}.hk,.hsub{font-size:22.5px!important}</style>');
 if (m === 'ja') s = s.replace('</style>', '.q{letter-spacing:0!important;font-size:27px!important;line-height:1.2!important}</style>');
 if (m === 'tr') s = s.replace('</style>', '.q{font-size:25px!important}</style>');

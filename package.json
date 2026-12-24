@@ -1,0 +1,1 @@
+{"name":"render","private":true,"version":"1.0.0","dependencies":{"@remotion/cli":"4.0.438","@remotion/google-fonts":"4.0.438","react":"19.2.3","react-dom":"19.2.3","remotion":"4.0.438"},"devDependencies":{"typescript":"5.9.3"}}

@@ -45,7 +45,7 @@ trRe(/const W=\[.*?\];/, `const W=${js(j.W)};`);
 trRe(/const BW=\[.*?\];/, `const BW=${js(BW)};`);
 trRe(/const BL=\[.*?\];/, `const BL=${js(BL.map((b, i) => [b[0], b[1], '', partes[i]]))};`);
 tr('viewBox="0 0 112 100"', `viewBox="0 0 ${j.ENV.length} 100"`);
-if (m === 'tr') {
+if (false) {
   tr('<span>Money Heist · EP4</span><span>scene 38/123</span>', `<span>Money Heist · ${cena.ep}</span><span>scene ${cena.n}/${cena.tot}</span>`);
   tr('<span>WHAT SHE ACTUALLY SAYS</span>', '<span>WHAT THEY ACTUALLY SAY</span>');
 } else {
@@ -81,7 +81,8 @@ if (m === 'tr') {
   trRe(/<html lang="[^"]*"/, `<html lang="${t.lang}"`);
 }
 s = s.replace('family=Bebas+Neue', 'family=Bebas+Neue&family=Inter:wght@600;700;800;900&family=Alexandria:wght@600;800;900&family=Noto+Sans+JP:wght@600;800;900').split('Inter,system-ui').join("Inter,Alexandria,'Noto Sans JP',system-ui").split('ui-monospace,monospace').join("'DejaVu Sans Mono',Alexandria,'Noto Sans JP',monospace");
-if (m === 'ar') s = s.replace('</style>', '.q,.hk,.hsub,.tr,.btns b,.big,.lab span,.k,.bar span{letter-spacing:0!important;unicode-bidi:plaintext}.lock .pre{letter-spacing:0!important;font-size:calc(var(--w)*.11)!important}.q{line-height:1.3!important}</style>');
+if (m === 'ar') s = s.replace('</style>', '.q,.hk,.hsub,.tr,.btns b,.big,.lab span,.k,.bar span{letter-spacing:0!important;unicode-bidi:plaintext}.lock .pre{letter-spacing:0!important;font-size:calc(var(--w)*.085)!important;line-height:1!important;margin-bottom:0!important}.q{line-height:1.12!important;font-size:25px!important}.top{top:66px!important}.hk,.hsub{font-size:22px!important}</style>');
+if (m === 'fr') s = s.replace('</style>', '.q{font-size:25px!important}.hk,.hsub{font-size:22.5px!important}</style>');
 if (m === 'ja') s = s.replace('</style>', '.q{letter-spacing:0!important;font-size:27px!important;line-height:1.2!important}</style>');
 if (m === 'tr') s = s.replace('</style>', '.q{font-size:25px!important}</style>');
 const pagina = `${nome}.html`;

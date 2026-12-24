@@ -61,5 +61,5 @@ export const AdBR: React.FC<{ id: string; soSom?: boolean }> = ({ id, soSom }) =
   );
 };
 // ---------- shorts sem locução: cena nova da fábrica + "Clique em Saiba mais" no fim (o de canal sai sem)
-export const SHORTS: Record<string, number> = { fr4598: 77.73, fr9620: 70.1, fr10287: 78.46 };
+export const SHORTS: Record<string, number> = { fr4598: 77.73, fr9620: 70.1, fr4504: 73.4 };
 export const Short: React.FC<{ id: string }> = ({ id }) => { const f = useCurrentFrame(), em = f$(SHORTS[id] - 2.7), s = mola(f - em, 11, 200), o = Math.sin((f - em) / 5); return <AbsoluteFill style={{ background: "#05050C" }}><OffthreadVideo src={staticFile(`shorts/${id}.mp4`)} style={{ width: 1080, height: 1920 }} />{f >= em && <div style={{ position: "absolute", left: 0, right: 0, top: 1120, display: "flex", flexDirection: "column", alignItems: "center", fontFamily: DM, fontWeight: 800 }}><div style={{ background: "#fff", color: C.esc, fontSize: 62, padding: "26px 40px", borderRadius: 34, transform: `scale(${0.6 + 0.4 * s})` }}>Clique em <span style={{ background: "#FFD24A", borderRadius: 18, padding: "4px 22px 8px" }}>Saiba mais</span></div><div style={{ fontSize: 120, color: "#FFD24A", lineHeight: 1.1, transform: `translateY(${o * 10}px)` }}>↓</div></div>}</AbsoluteFill>; };

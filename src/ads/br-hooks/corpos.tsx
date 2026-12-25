@@ -46,7 +46,7 @@ export const V1: Batida[] = [
   { de: 19.05, foco: { x: 8, y: 120, w: 416, h: 396 }, el: (t) => <Grade vis={276} ok={Math.max(1, Math.round(interpolate(t, [19.09, 22.9], [0, 276], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })))} /> },
   { de: 23.36, foco: { x: 8, y: 92, w: 416, h: 420 }, sobe: 40, cta: 25.56, el: (t) => <Home escuro={t >= 25.56} /> },
 ];
-export const CorpoApp: React.FC<{ bs: Batida[]; pele: Pele; t: number; i: number; gf: number }> = ({ bs, pele, t, i, gf }) => { const b = bs[i]; return <Moldura pele={pele} foco={b.foco} n={i} gf={gf} ini={i === 0}>{b.el(t, pele)}</Moldura>; };
+export const CorpoApp: React.FC<{ bs: Batida[]; pele: Pele; t: number; i: number; gf: number; ini?: boolean }> = ({ bs, pele, t, i, gf, ini = i === 0 }) => { const b = bs[i]; return <Moldura pele={pele} foco={b.foco} n={i} gf={gf} ini={ini}>{b.el(t, pele)}</Moldura>; };
 
 // ---------- CUIDADO (método, sem app): a cena de Friends manda na tela e o que ela fala acontece EM CIMA da cena
 export type PeleCu = "cheia" | "papel" | "sala";
